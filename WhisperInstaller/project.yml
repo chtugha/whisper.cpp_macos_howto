@@ -1,0 +1,49 @@
+name: WhisperInstaller
+options:
+  bundleIdPrefix: com.whisper
+  deploymentTarget:
+    macOS: "13.0"
+  xcodeVersion: "15.0"
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MACOSX_DEPLOYMENT_TARGET: "13.0"
+    CODE_SIGN_IDENTITY: "-"
+    CODE_SIGNING_REQUIRED: "NO"
+    CODE_SIGN_ENTITLEMENTS: "WhisperInstaller.entitlements"
+
+targets:
+  WhisperInstaller:
+    type: application
+    platform: macOS
+    sources:
+      - path: .
+        excludes:
+          - "*.entitlements"
+          - "project.yml"
+          - "build.sh"
+    info:
+      path: Info.plist
+    entitlements:
+      path: WhisperInstaller.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.whisper.installer
+        PRODUCT_NAME: WhisperInstaller
+        INFOPLIST_FILE: Info.plist
+        CODE_SIGN_ENTITLEMENTS: WhisperInstaller.entitlements
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/../Frameworks"
+        ENABLE_HARDENED_RUNTIME: NO
+        COMBINE_HIDPI_IMAGES: YES
+
+schemes:
+  WhisperInstaller:
+    build:
+      targets:
+        WhisperInstaller: all
+    run:
+      config: Debug
+    archive:
+      config: Release
